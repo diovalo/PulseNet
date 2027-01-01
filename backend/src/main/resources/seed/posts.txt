@@ -1,0 +1,112 @@
+@topic java | java, springboot, backend, cleancode
+Spent the morning replacing {java_old} with {java_new}. The diff is mostly red and I could not be happier. {tag}
+Hot take: the best refactoring this week was deleting {java_old} nobody could explain anymore. {tag}
+Today's lesson: {java_new} is great until you forget why the {java_part} was there in the first place. {tag}
+Finally understood why our {java_part} was slow. It was not the database. It was {cause}. {tag}
+Pairing with a junior developer on {java_part} taught me more than the last three conference talks. {tag}
+Does anyone else keep a text file called "things I learned about {java_part} the hard way"? Mine is getting long. {tag}
+Reviewing a pull request with 4 changed files and a clear description feels like a small holiday. {tag}
+We moved {java_part} behind an interface two years ago "just in case". Today was the case. {tag}
+Reading the source of {java_part} on the train. Honestly better than most thrillers. {tag}
+If your test needs eleven mocks, the test is trying to tell you something about the {java_part}. {tag}
+Upgrade done: {java_new} is live and nothing caught fire. Celebrating with {drink}. {tag}
+@topic data | postgres, databases, sql, performance
+Added one composite index and the slowest page in our app went from "get a coffee" to instant. Always read the query plan. {tag}
+EXPLAIN ANALYZE is the most honest colleague I have. {tag}
+Reminder: an index you never use still costs you on every write. Dropped {n} of them today. {tag}
+Keyset pagination is one of those ideas that feels obvious right after somebody explains it to you. {tag}
+Spent {n} minutes blaming the network. It was a missing index. It is always a missing index. {tag}
+The cache was hiding a query so slow that I had to frame the plan. {tag}
+Migrations should be boring. If a migration is exciting, stop and make it smaller. {tag}
+My favourite database feature is the constraint that stopped me from shipping a bug at {time}. {tag}
+@topic devops | docker, devops, cloud, observability
+Our build went from {n} minutes to under three by ordering the Dockerfile properly. Layers matter. {tag}
+The pipeline is green. Nobody touch anything until Monday. {tag}
+A dashboard nobody looks at is just an expensive screensaver. Removed {n} panels today. {tag}
+Wrote the runbook I wish I had at {time} last Tuesday. {tag}
+Alert rule of thumb: if you would not get out of bed for it, it is not an alert. {tag}
+Moved another service to containers. The hardest part was finding out who owned the cron job. {tag}
+Logs without a correlation id are just very sad poetry. {tag}
+Practised restoring from backup today. It worked. On the second attempt. Practise your restores. {tag}
+@topic frontend | react, typescript, webdev, accessibility
+Removed a loading spinner by making the thing it was waiting for fast. Best kind of UI work. {tag}
+Tried to use our own app with only the keyboard. Filed {n} issues in ten minutes. {tag}
+TypeScript caught a bug that three humans missed in review. Thank you, robot. {tag}
+The best component I wrote this week has no props. {tag}
+Spent all day on a dropdown. If you know, you know. {tag}
+Please label your icon buttons. Screen readers do not guess. {tag}
+Dark mode is not "invert the colours". Ask me how my {weekday} went. {tag}
+Shipped the redesign. The most common feedback so far: "did something change?" I will take it. {tag}
+@topic berlin | berlin, citylife, ubahn
+The {line} was on time today. I do not know what to do with these spare minutes. {tag}
+Found a tiny bakery near {place} that sells out by nine. Not telling you which one. {tag}
+Berlin in {month}: three seasons before lunch. {tag}
+There is a man playing the accordion at {place} and he is genuinely brilliant. {tag}
+Moved flats again. I now own fewer things and more opinions about staircases. {tag}
+Sunday walk along the canal, {drink} in hand, zero plans. Highly recommended. {tag}
+My neighbour returned the drill he borrowed in {month}. A good day for society. {tag}
+Everything is closed on Sunday and after five years I finally love it. {tag}
+@topic cycling | cycling, bikecommute, gravel
+{n} kilometres before breakfast. The legs complain, the head says thank you. {tag}
+New bike lane near {place}! It ends after 200 metres, but what a 200 metres. {tag}
+Commuted by bike every day this month, including the day with the sideways rain. {tag}
+Fixed a puncture in under six minutes. Nobody was there to see it, so I am telling you. {tag}
+Headwind both ways. I have checked. It is possible. {tag}
+Swapped the chain, cleaned the cassette, and now the bike makes no noise at all. Suspicious. {tag}
+Rode out to the lake and back. Saw two herons and exactly zero cars. {tag}
+@topic coffee | coffee, espresso, homebarista
+Dialled in the new beans on the third try. Notes of {flavour} and relief. {tag}
+Ranking of office coffee: 1. somebody else's flask. That is the list. {tag}
+Tried making {drink} at home. The kitchen looks like a crime scene and it tastes wonderful. {tag}
+The grinder matters more than the machine. I will be taking no questions. {tag}
+Decaf after four, they said. You will sleep better, they said. They were right and I am annoyed. {tag}
+Free espresso from the new place near {place} because I was the first customer. Loyal for life. {tag}
+@topic photography | photography, filmphotography, goldenhour
+[image] Waited {n} minutes for the light at {place}. Worth every one of them. {tag}
+[image] First roll of film this year. Half of it is blurry, the other half is this. {tag}
+[image] Went out for bread, came back with {n} photos and no bread. {tag}
+[image] Fog over the water this morning. No filter, just an early alarm. {tag}
+[image] The hills looked painted tonight. {tag}
+[image] {month} light is unfair to every other month. {tag}
+[image] Same spot as last year. Same tree, new me. {tag}
+@topic running | running, marathontraining, parkrun
+First {n} km of the week done. Slow, but the playlist was excellent. {tag}
+Half marathon in {month} is booked. Telling you all so that I cannot back out. {tag}
+Ran past {place} at sunrise and had the whole path to myself. {tag}
+Rest day. I am extremely good at rest days. {tag}
+New personal best today, by four whole seconds. I will be insufferable until {weekday}. {tag}
+A dog joined me for about a kilometre and then left without explanation. Best running partner so far. {tag}
+@topic food | cooking, sourdough, vegetarian
+Third attempt at the sourdough and it finally has an ear. An EAR. {tag}
+Made {dish} for six people and there were no leftovers, which is both a compliment and a tragedy. {tag}
+The secret to {dish} is patience and an unreasonable amount of butter. {tag}
+Market haul: too many tomatoes, no regrets. {tag}
+My grandmother's recipe for {dish} says "bake until it is done". Thank you, Oma. {tag}
+Cooked {dish} from memory. The memory was wrong. Still delicious. {tag}
+@topic books | books, reading, scifi
+Finished a novel in one sitting and now everything else feels badly written, including my emails. {tag}
+Currently reading three books at once, which means I am finishing none of them until {month}. {tag}
+The library near {place} has a shelf called "returned today". It is the best recommendation engine I know. {tag}
+A good footnote is worth ten good chapters. {tag}
+Bought a book about buying fewer books. {tag}
+Rereading a favourite from school. It got better. Or I did. {tag}
+@topic music | vinyl, jazz, livemusic
+Tiny concert near {place} last night, maybe forty people. Ears still ringing, no complaints. {tag}
+Found a jazz record for two euros at the flea market. Side B is perfect. {tag}
+Learning the bass at 34. My neighbours are learning patience. {tag}
+Wrote a melody on the train and forgot it by the time I got home. It was definitely a hit. {tag}
+The support act was better than the headliner again. Always arrive early. {tag}
+@topic gardening | balconygarden, urbangardening, plants
+Balcony report: {n} tomatoes, one very confident snail. {tag}
+The basil survived the week I was away. I am as surprised as you are. {tag}
+Planted wildflowers in {month} and today the first bee showed up. {tag}
+Overwatering is just anxiety with a can. {tag}
+Swapped seedlings with a stranger from the allotment. This is what the internet should be. {tag}
+@topic career | werkstudent, career, university, learning
+First week as a working student done. I now know where the good coffee is and roughly half of the acronyms. {tag}
+Thesis status: the introduction has been rewritten {n} times and the results are "nearly there". {tag}
+Interview tip that helped me: explain what you would do differently next time. {tag}
+Asked a "stupid" question in the meeting. Four people thanked me afterwards. {tag}
+Handed in my thesis at {time}. I am going to sleep for a week. {tag}
+The best mentor I ever had answered most questions with "what have you tried so far?" {tag}
+Learning in public means being wrong in public. It is fine. Mostly. {tag}

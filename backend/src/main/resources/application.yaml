@@ -1,0 +1,128 @@
+spring:
+  application:
+    name: pulsenet
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/pulsenet}
+    username: ${DB_USER:pulsenet}
+    password: ${DB_PASSWORD:}
+    hikari:
+      pool-name: pulsenet
+      maximum-pool-size: ${DB_POOL_SIZE:20}
+      minimum-idle: 5
+      connection-timeout: 5000
+      data-source-properties:
+        reWriteBatchedInserts: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      hibernate.jdbc.batch_size: 50
+      hibernate.generate_statistics: false
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 500ms
+      connect-timeout: 1s
+      # Redis is used through the cache and pub/sub abstractions, not Spring Data repositories.
+      repositories:
+        enabled: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  jackson:
+    default-property-inclusion: always
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  # Honour X-Forwarded-* only when the direct peer is a private/loopback proxy (Tomcat RemoteIpValve).
+  forward-headers-strategy: native
+  error:
+    include-message: never
+
+management:
+  server:
+    port: ${MANAGEMENT_PORT:8081}
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+      group:
+        # Redis is a non-critical dependency: losing it degrades latency, not availability.
+        readiness:
+          include: readinessState,db
+  health:
+    redis:
+      enabled: true
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+    tags:
+      application: pulsenet
+
+springdoc:
+  api-docs:
+    path: /api/v1/openapi
+  swagger-ui:
+    path: /api/v1/docs
+    tags-sorter: alpha
+    operations-sorter: method
+  default-produces-media-type: application/json
+
+logging:
+  level:
+    root: INFO
+    com.pulsenet: INFO
+  pattern:
+    correlation: "[%X{correlationId:-}] "
+
+pulsenet:
+  security:
+    # Base64, at least 32 bytes. When blank a random key is generated at start-up (development only).
+    jwt-secret: ${JWT_SECRET:}
+    issuer: pulsenet
+    access-token-ttl: 15m
+    refresh-token-ttl: 14d
+    refresh-reuse-grace: 10s
+    cookie-secure: ${COOKIE_SECURE:false}
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    login-attempts: ${RATE_LIMIT_LOGIN:10}
+    registrations: ${RATE_LIMIT_REGISTER:5}
+    refreshes: ${RATE_LIMIT_REFRESH:60}
+    window: 1m
+  cache:
+    enabled: ${CACHE_ENABLED:true}
+    default-ttl: 60s
+    ttl:
+      profiles: 5m
+      posts: 60s
+      trending-posts: 60s
+      trending-hashtags: 2m
+      account-status: 60s
+  media:
+    directory: ${MEDIA_DIR:./data/media}
+    max-pixels: 40000000
+    max-edge: 1600
+  bootstrap-admin:
+    username: ${ADMIN_USERNAME:}
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  seed:
+    profile: ${SEED_PROFILE:none}
+    password: ${SEED_PASSWORD:}
+    random-seed: 20260101

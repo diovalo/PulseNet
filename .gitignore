@@ -1,0 +1,29 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Build output and dependencies
+backend/target/
+backend/data/
+node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
+
+# Local data and logs
+*.log
+/data/
+
+# Personal working files, never published
+PROGRESS.md
+CV_EVIDENCE.md
+private/
+
+# Editors and operating systems
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

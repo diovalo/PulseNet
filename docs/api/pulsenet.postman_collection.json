@@ -1,0 +1,2504 @@
+{
+  "info": {
+    "name": "PulseNet API",
+    "description": "Run \"Sign in\" first: it stores the access token for all other requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3080"
+    },
+    {
+      "key": "login",
+      "value": "demo"
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Administration",
+      "item": [
+        {
+          "name": "Append-only moderation history",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/audit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "audit"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Append-only moderation history"
+          }
+        },
+        {
+          "name": "Remove any post",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/posts/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "posts",
+                ":id"
+              ],
+              "query": [
+                {
+                  "key": "note",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Remove any post"
+          }
+        },
+        {
+          "name": "Report queue",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/reports",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "reports"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Report queue"
+          }
+        },
+        {
+          "name": "Decide a report: dismiss it, remove the post or suspend the account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/reports/:id/resolve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "reports",
+                ":id",
+                "resolve"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"DISMISS\",\n  \"note\": \"string\"\n}"
+            },
+            "description": "Decide a report: dismiss it, remove the post or suspend the account"
+          }
+        },
+        {
+          "name": "Platform statistics; seeded and registered users are counted separately",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "stats"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Platform statistics; seeded and registered users are counted separately"
+          }
+        },
+        {
+          "name": "User management list",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "User management list"
+          }
+        },
+        {
+          "name": "Lift a suspension",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/users/:id/reinstate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "users",
+                ":id",
+                "reinstate"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"string\"\n}"
+            },
+            "description": "Lift a suspension"
+          }
+        },
+        {
+          "name": "Suspend an account and end its sessions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/users/:id/suspend",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "users",
+                ":id",
+                "suspend"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"string\"\n}"
+            },
+            "description": "Suspend an account and end its sessions"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Deactivate the account; signing in again reactivates it",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/deactivate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "deactivate"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"string\"\n}"
+            },
+            "description": "Deactivate the account; signing in again reactivates it"
+          }
+        },
+        {
+          "name": "Sign in with username or e-mail",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('signed in', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('accessToken', pm.response.json().accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{login}}\",\n  \"password\": \"{{password}}\"\n}"
+            },
+            "description": "Sign in with username or e-mail"
+          }
+        },
+        {
+          "name": "Sign out: revoke this session and clear the cookie",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Sign out: revoke this session and clear the cookie"
+          }
+        },
+        {
+          "name": "The signed-in user",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "The signed-in user"
+          }
+        },
+        {
+          "name": "Change the password and sign out all other sessions",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "password"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"string\",\n  \"newPassword\": \"string\"\n}"
+            },
+            "description": "Change the password and sign out all other sessions"
+          }
+        },
+        {
+          "name": "Rotate the refresh token and get a new access token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/refresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "refresh"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Rotate the refresh token and get a new access token"
+          }
+        },
+        {
+          "name": "Create an account and sign in",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"lena_brandt\",\n  \"email\": \"lena@example.org\",\n  \"displayName\": \"Lena Brandt\",\n  \"password\": \"correct-horse-battery\"\n}"
+            },
+            "description": "Create an account and sign in"
+          }
+        },
+        {
+          "name": "Active sessions of the signed-in user",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/sessions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "sessions"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Active sessions of the signed-in user"
+          }
+        },
+        {
+          "name": "Revoke one session",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/sessions/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "sessions",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Revoke one session"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookmarks",
+      "item": [
+        {
+          "name": "Own bookmarks, most recently saved first",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/bookmarks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bookmarks"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Own bookmarks, most recently saved first"
+          }
+        },
+        {
+          "name": "Save a post (idempotent)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/bookmarks/:postId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bookmarks",
+                ":postId"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "postId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Save a post (idempotent)"
+          }
+        },
+        {
+          "name": "Remove a saved post (idempotent)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/bookmarks/:postId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "bookmarks",
+                ":postId"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "postId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Remove a saved post (idempotent)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Feeds",
+      "item": [
+        {
+          "name": "Newest posts of accounts you do not follow yet",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/feed/discover",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "feed",
+                "discover"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Newest posts of accounts you do not follow yet"
+          }
+        },
+        {
+          "name": "Posts and reposts of followed accounts, newest first",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/feed/following",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "feed",
+                "following"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Posts and reposts of followed accounts, newest first"
+          }
+        },
+        {
+          "name": "Newest posts of everybody",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/feed/latest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "feed",
+                "latest"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Newest posts of everybody"
+          }
+        },
+        {
+          "name": "Posts of the last 7 days ranked by engagement and age",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/feed/trending",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "feed",
+                "trending"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Posts of the last 7 days ranked by engagement and age"
+          }
+        },
+        {
+          "name": "Posts and reposts of one user, or their replies",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/:username/posts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                ":username",
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "replies",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "username",
+                  "value": "demo"
+                }
+              ]
+            },
+            "description": "Posts and reposts of one user, or their replies"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Interactions",
+      "item": [
+        {
+          "name": "Like a post (idempotent)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/posts/:id/likes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "posts",
+                ":id",
+                "likes"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Like a post (idempotent)"
+          }
+        },
+        {
+          "name": "Remove a like (idempotent)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/posts/:id/likes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "posts",
+                ":id",
+                "likes"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Remove a like (idempotent)"
+          }
+        },
+        {
+          "name": "Repost to your followers (idempotent)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/posts/:id/reposts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "posts",
+                ":id",
+                "reposts"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Repost to your followers (idempotent)"
+          }
+        },
+        {
+          "name": "Undo a repost (idempotent)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/posts/:id/reposts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "posts",
+                ":id",
+                "reposts"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Undo a repost (idempotent)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Media",
+      "item": [
+        {
+          "name": "Upload a JPEG or PNG (max. 5 MB) to attach to a post or profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/media",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "media"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Upload a JPEG or PNG (max. 5 MB) to attach to a post or profile"
+          }
+        },
+        {
+          "name": "Image bytes; immutable, cacheable for a year",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/media/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "media",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Image bytes; immutable, cacheable for a year"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Own notifications, newest first",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Own notifications, newest first"
+          }
+        },
+        {
+          "name": "Mark one notification as read",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/:id/read",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                ":id",
+                "read"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Mark one notification as read"
+          }
+        },
+        {
+          "name": "Which events create notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/preferences",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "preferences"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Which events create notifications"
+          }
+        },
+        {
+          "name": "Change notification preferences",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/preferences",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "preferences"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"follows\": true,\n  \"likes\": true,\n  \"replies\": true,\n  \"reposts\": true,\n  \"mentions\": true\n}"
+            },
+            "description": "Change notification preferences"
+          }
+        },
+        {
+          "name": "Mark all notifications as read",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/read-all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "read-all"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Mark all notifications as read"
+          }
+        },
+        {
+          "name": "Number of unread notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications/unread-count",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications",
+                "unread-count"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Number of unread notifications"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Posts",
+      "item": [
+        {
+          "name": "Create a post or quote post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/posts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "posts"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Hello from #postman\",\n  \"quoteOfId\": null,\n  \"media\": []\n}"
+            },
+            "description": "Create a post or quote post"
+          }
+        },
+        {
+          "name": "One post",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/posts/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "posts",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "One post"
+          }
+        },
+        {
+          "name": "Edit the text of an own post",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/posts/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "posts",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"string\"\n}"
+            },
+            "description": "Edit the text of an own post"
+          }
+        },
+        {
+          "name": "Delete an own post or reply",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/posts/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "posts",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Delete an own post or reply"
+          }
+        },
+        {
+          "name": "Direct replies, oldest first",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/posts/:id/replies",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "posts",
+                ":id",
+                "replies"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Direct replies, oldest first"
+          }
+        },
+        {
+          "name": "Reply to a post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/posts/:id/replies",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "posts",
+                ":id",
+                "replies"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"string\",\n  \"media\": []\n}"
+            },
+            "description": "Reply to a post"
+          }
+        },
+        {
+          "name": "Posts above this one in its conversation, oldest first",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/posts/:id/thread",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "posts",
+                ":id",
+                "thread"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Posts above this one in its conversation, oldest first"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Relationships",
+      "item": [
+        {
+          "name": "Block a user; ends follows in both directions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/:id/block",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                ":id",
+                "block"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Block a user; ends follows in both directions"
+          }
+        },
+        {
+          "name": "Unblock a user",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/:id/block",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                ":id",
+                "block"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Unblock a user"
+          }
+        },
+        {
+          "name": "Follow a user (idempotent)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/:id/follow",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                ":id",
+                "follow"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Follow a user (idempotent)"
+          }
+        },
+        {
+          "name": "Unfollow a user (idempotent)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/:id/follow",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                ":id",
+                "follow"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Unfollow a user (idempotent)"
+          }
+        },
+        {
+          "name": "Followers, newest first",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/:username/followers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                ":username",
+                "followers"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "username",
+                  "value": "demo"
+                }
+              ]
+            },
+            "description": "Followers, newest first"
+          }
+        },
+        {
+          "name": "Followed accounts, newest first",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/:username/following",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                ":username",
+                "following"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "username",
+                  "value": "demo"
+                }
+              ]
+            },
+            "description": "Followed accounts, newest first"
+          }
+        },
+        {
+          "name": "Accounts blocked by the signed-in user",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/me/blocks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me",
+                "blocks"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Accounts blocked by the signed-in user"
+          }
+        },
+        {
+          "name": "Accounts you may want to follow",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/suggestions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "suggestions"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Accounts you may want to follow"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Report a post to the moderators",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/posts/:id/reports",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "posts",
+                ":id",
+                "reports"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"SPAM\",\n  \"details\": \"string\"\n}"
+            },
+            "description": "Report a post to the moderators"
+          }
+        },
+        {
+          "name": "Report an account to the moderators",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/:id/reports",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                ":id",
+                "reports"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"SPAM\",\n  \"details\": \"string\"\n}"
+            },
+            "description": "Report an account to the moderators"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "item": [
+        {
+          "name": "Posts with a hashtag, newest first",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/hashtags/:tag/posts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "hashtags",
+                ":tag",
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "tag",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Posts with a hashtag, newest first"
+          }
+        },
+        {
+          "name": "Hashtags used by the most authors in the last 7 days",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/hashtags/trending",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "hashtags",
+                "trending"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Hashtags used by the most authors in the last 7 days"
+          }
+        },
+        {
+          "name": "Hashtags starting with the query",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/hashtags",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "search",
+                "hashtags"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "",
+                  "disabled": false
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Hashtags starting with the query"
+          }
+        },
+        {
+          "name": "Full-text search; supports \"phrases\", OR and -exclusion",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/posts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "search",
+                "posts"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "",
+                  "disabled": false
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Full-text search; supports \"phrases\", OR and -exclusion"
+          }
+        },
+        {
+          "name": "Own recent searches, newest first",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/recent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "search",
+                "recent"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Own recent searches, newest first"
+          }
+        },
+        {
+          "name": "Remember a submitted search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/recent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "search",
+                "recent"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"string\"\n}"
+            },
+            "description": "Remember a submitted search"
+          }
+        },
+        {
+          "name": "Forget one recent search, or all of them",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/recent",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "search",
+                "recent"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Forget one recent search, or all of them"
+          }
+        },
+        {
+          "name": "Find users by user name or display name",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/search/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "search",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "",
+                  "disabled": false
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Find users by user name or display name"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Public profile, plus the relationship to the signed-in viewer",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/:username",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                ":username"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "username",
+                  "value": "demo"
+                }
+              ]
+            },
+            "description": "Public profile, plus the relationship to the signed-in viewer"
+          }
+        },
+        {
+          "name": "Edit the own profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"displayName\": \"string\",\n  \"bio\": \"string\",\n  \"location\": \"string\",\n  \"website\": \"string\"\n}"
+            },
+            "description": "Edit the own profile"
+          }
+        },
+        {
+          "name": "Use an uploaded image as profile picture",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/me/avatar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me",
+                "avatar"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mediaId\": \"string\"\n}"
+            },
+            "description": "Use an uploaded image as profile picture"
+          }
+        },
+        {
+          "name": "Remove the profile picture",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/me/avatar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me",
+                "avatar"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Remove the profile picture"
+          }
+        },
+        {
+          "name": "Use an uploaded image as cover",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/me/cover",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me",
+                "cover"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mediaId\": \"string\"\n}"
+            },
+            "description": "Use an uploaded image as cover"
+          }
+        },
+        {
+          "name": "Remove the cover image",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-PulseNet-Client",
+                "value": "postman"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/me/cover",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "me",
+                "cover"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Remove the cover image"
+          }
+        }
+      ]
+    }
+  ]
+}

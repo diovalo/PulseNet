@@ -1,0 +1,23 @@
+# Isolated benchmark environment with its own project name and volumes:
+#   docker compose -f compose.yaml -f benchmarks/compose.bench.yaml up -d --build --wait backend
+# It never touches the data of the demo project.
+name: pulsenet-bench
+
+services:
+  postgres:
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements", "-c", "track_io_timing=on"]
+    ports: !override []
+  redis:
+    ports: !override []
+  backend:
+    environment:
+      SEED_PROFILE: benchmark
+      SEED_PASSWORD: benchmark-only-1
+      RATE_LIMIT_ENABLED: "false"
+      CACHE_ENABLED: ${CACHE_ENABLED:-true}
+    ports:
+      - "127.0.0.1:8090:8080"
+      # Published for the benchmark only, to read cache statistics.
+      - "127.0.0.1:8091:8081"
+    healthcheck:
+      start_period: 300s # generating 100,000 posts takes a while

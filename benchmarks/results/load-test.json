@@ -1,0 +1,2666 @@
+{
+  "startedAt": "2027-01-01T00:00:12.477Z",
+  "environment": {
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 2,
+    "memoryGiB": 8,
+    "system": "Linux 6.18.44-fc-v5796",
+    "docker": "29.10.2",
+    "note": "Load generator, application, PostgreSQL and Redis share this machine."
+  },
+  "settings": {
+    "repetitions": 3,
+    "duration": "20s",
+    "warmup": "5s",
+    "jvmWarmup": "40s"
+  },
+  "runs": [
+    {
+      "experiment": "cache",
+      "repetition": 1,
+      "cache": false,
+      "scenario": "profile",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 85564,
+      "failed": 0,
+      "requestsPerSecond": 4278.2,
+      "duration": {
+        "avg": 5.734926053094699,
+        "min": 0.312467,
+        "med": 5.0982575,
+        "p(95)": 11.58394404999999,
+        "p(99)": 18.417086799999854,
+        "max": 52.476936
+      },
+      "read": {
+        "min": 0.312467,
+        "med": 5.0982575,
+        "p(95)": 11.58394404999999,
+        "p(99)": 18.417086799999854,
+        "max": 52.476936,
+        "avg": 5.734926053094699
+      },
+      "write": {
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 0.04245562903460105,
+      "statements": 103263,
+      "containers": {
+        "backend": {
+          "cpuPercent": 108.04,
+          "memory": "470.4MiB"
+        },
+        "postgres": {
+          "cpuPercent": 37.04,
+          "memory": "327.2MiB"
+        },
+        "redis": {
+          "cpuPercent": 0.33,
+          "memory": "6.895MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 1,
+      "cache": false,
+      "scenario": "post",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 59310,
+      "failed": 0,
+      "requestsPerSecond": 2965.5,
+      "duration": {
+        "avg": 8.313813024245492,
+        "min": 0.457155,
+        "med": 7.5433775,
+        "p(95)": 16.210014799999996,
+        "p(99)": 25.662351509999993,
+        "max": 63.726336
+      },
+      "read": {
+        "p(95)": 16.210014799999996,
+        "p(99)": 25.662351509999993,
+        "max": 63.726336,
+        "avg": 8.313813024245492,
+        "min": 0.457155,
+        "med": 7.5433775
+      },
+      "write": {
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 0.06898331755782754,
+      "statements": 148458,
+      "containers": {
+        "backend": {
+          "cpuPercent": 79.39,
+          "memory": "465.4MiB"
+        },
+        "postgres": {
+          "cpuPercent": 67.35,
+          "memory": "328.6MiB"
+        },
+        "redis": {
+          "cpuPercent": 0.35,
+          "memory": "6.691MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 1,
+      "cache": false,
+      "scenario": "trending",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 1527,
+      "failed": 0,
+      "requestsPerSecond": 76.35,
+      "duration": {
+        "avg": 327.51643060248796,
+        "min": 140.070861,
+        "med": 323.763733,
+        "p(95)": 434.0659097,
+        "p(99)": 494.20624906000006,
+        "max": 559.975555
+      },
+      "read": {
+        "p(99)": 494.20624906000006,
+        "max": 559.975555,
+        "avg": 327.51643060248796,
+        "min": 140.070861,
+        "med": 323.763733,
+        "p(95)": 434.0659097
+      },
+      "write": {
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 52.78168115277778,
+      "statements": 8784,
+      "containers": {
+        "backend": {
+          "cpuPercent": 7.06,
+          "memory": "471MiB"
+        },
+        "postgres": {
+          "cpuPercent": 182.6,
+          "memory": "370.6MiB"
+        },
+        "redis": {
+          "cpuPercent": 0.33,
+          "memory": "6.859MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 1,
+      "cache": false,
+      "scenario": "feed",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 16329,
+      "failed": 0,
+      "requestsPerSecond": 816.45,
+      "duration": {
+        "avg": 30.408296759813723,
+        "min": 2.177501,
+        "med": 28.868951,
+        "p(95)": 49.2125574,
+        "p(99)": 60.871918359999924,
+        "max": 116.108144
+      },
+      "read": {
+        "p(99)": 60.871918359999924,
+        "max": 116.108144,
+        "avg": 30.408296759813723,
+        "min": 2.177501,
+        "med": 28.868951,
+        "p(95)": 49.2125574
+      },
+      "write": {
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 0.7724058851235286,
+      "statements": 121104,
+      "containers": {
+        "backend": {
+          "cpuPercent": 67.76,
+          "memory": "473.5MiB"
+        },
+        "postgres": {
+          "cpuPercent": 107,
+          "memory": "332.6MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.34,
+          "memory": "6.789MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 1,
+      "cache": false,
+      "scenario": "search",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 15190,
+      "failed": 0,
+      "requestsPerSecond": 759.5,
+      "duration": {
+        "p(95)": 61.65607079999994,
+        "p(99)": 75.08800659,
+        "max": 101.718518,
+        "avg": 32.69485826109276,
+        "min": 0.586193,
+        "med": 31.959281500000003
+      },
+      "read": {
+        "avg": 32.69485826109276,
+        "min": 0.586193,
+        "med": 31.959281500000003,
+        "p(95)": 61.65607079999994,
+        "p(99)": 75.08800659,
+        "max": 101.718518
+      },
+      "write": {
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 3.795455120538761,
+      "statements": 48333,
+      "containers": {
+        "backend": {
+          "cpuPercent": 36.8,
+          "memory": "474.8MiB"
+        },
+        "postgres": {
+          "cpuPercent": 134.53,
+          "memory": "334MiB"
+        },
+        "redis": {
+          "cpuPercent": 0.35,
+          "memory": "6.754MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 1,
+      "cache": true,
+      "scenario": "profile",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 61639,
+      "failed": 0,
+      "requestsPerSecond": 3081.95,
+      "duration": {
+        "avg": 8.000760894871746,
+        "min": 0.577526,
+        "med": 7.357926,
+        "p(95)": 14.711823999999995,
+        "p(99)": 21.681276800000024,
+        "max": 74.867126
+      },
+      "read": {
+        "max": 74.867126,
+        "avg": 8.000760894871746,
+        "min": 0.577526,
+        "med": 7.357926,
+        "p(95)": 14.711823999999995,
+        "p(99)": 21.681276800000024
+      },
+      "write": {
+        "max": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0
+      },
+      "cacheHitRatio": 0.9645318979485349,
+      "meanStatementMs": 0.1021973176023867,
+      "statements": 3687,
+      "containers": {
+        "backend": {
+          "cpuPercent": 137.67,
+          "memory": "429.9MiB"
+        },
+        "postgres": {
+          "cpuPercent": 0.95,
+          "memory": "326.5MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.99,
+          "memory": "8.137MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 1,
+      "cache": true,
+      "scenario": "post",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 104083,
+      "failed": 0,
+      "requestsPerSecond": 5204.15,
+      "duration": {
+        "avg": 4.71797657430134,
+        "min": 0.302168,
+        "med": 4.097548,
+        "p(95)": 9.878121999999996,
+        "p(99)": 14.663746979999999,
+        "max": 39.599388
+      },
+      "read": {
+        "min": 0.302168,
+        "med": 4.097548,
+        "p(95)": 9.878121999999996,
+        "p(99)": 14.663746979999999,
+        "max": 39.599388,
+        "avg": 4.71797657430134
+      },
+      "write": {
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0
+      },
+      "cacheHitRatio": 0.9581757695708931,
+      "meanStatementMs": 0.06996349628488596,
+      "statements": 11036,
+      "containers": {
+        "backend": {
+          "cpuPercent": 124.62,
+          "memory": "442MiB"
+        },
+        "postgres": {
+          "cpuPercent": 4.28,
+          "memory": "328.1MiB"
+        },
+        "redis": {
+          "cpuPercent": 5.38,
+          "memory": "10.34MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 1,
+      "cache": true,
+      "scenario": "trending",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 31223,
+      "failed": 0,
+      "requestsPerSecond": 1561.15,
+      "duration": {
+        "avg": 15.844398046087772,
+        "min": 1.088926,
+        "med": 15.011959,
+        "p(95)": 26.2263752,
+        "p(99)": 33.35369463999998,
+        "max": 60.157873
+      },
+      "read": {
+        "med": 15.011959,
+        "p(95)": 26.2263752,
+        "p(99)": 33.35369463999998,
+        "max": 60.157873,
+        "avg": 15.844398046087772,
+        "min": 1.088926
+      },
+      "write": {
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0
+      },
+      "cacheHitRatio": 0.9993389041675481,
+      "meanStatementMs": 0.41546525812335694,
+      "statements": 114577,
+      "containers": {
+        "backend": {
+          "cpuPercent": 77.39,
+          "memory": "445.7MiB"
+        },
+        "postgres": {
+          "cpuPercent": 79.58,
+          "memory": "336.4MiB"
+        },
+        "redis": {
+          "cpuPercent": 2.59,
+          "memory": "10.43MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 1,
+      "cache": true,
+      "scenario": "feed",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 14625,
+      "failed": 0,
+      "requestsPerSecond": 731.25,
+      "duration": {
+        "avg": 33.956778558222176,
+        "min": 2.589468,
+        "med": 32.342391,
+        "p(95)": 55.32774559999999,
+        "p(99)": 68.47317868000002,
+        "max": 103.195948
+      },
+      "read": {
+        "avg": 33.956778558222176,
+        "min": 2.589468,
+        "med": 32.342391,
+        "p(95)": 55.32774559999999,
+        "p(99)": 68.47317868000002,
+        "max": 103.195948
+      },
+      "write": {
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0
+      },
+      "cacheHitRatio": 0.9972217591820859,
+      "meanStatementMs": 1.2127981476864995,
+      "statements": 91139,
+      "containers": {
+        "backend": {
+          "cpuPercent": 60.63,
+          "memory": "452.5MiB"
+        },
+        "postgres": {
+          "cpuPercent": 110.44,
+          "memory": "339.3MiB"
+        },
+        "redis": {
+          "cpuPercent": 4.63,
+          "memory": "10.26MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 1,
+      "cache": true,
+      "scenario": "search",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 14196,
+      "failed": 0,
+      "requestsPerSecond": 709.8,
+      "duration": {
+        "med": 34.124956499999996,
+        "p(95)": 65.19663125,
+        "p(99)": 80.29748345,
+        "max": 135.940929,
+        "avg": 34.986570246900605,
+        "min": 0.686731
+      },
+      "read": {
+        "avg": 34.986570246900605,
+        "min": 0.686731,
+        "med": 34.124956499999996,
+        "p(95)": 65.19663125,
+        "p(99)": 80.29748345,
+        "max": 135.940929
+      },
+      "write": {
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 4.175249540259296,
+      "statements": 45741,
+      "containers": {
+        "backend": {
+          "cpuPercent": 35.72,
+          "memory": "451.6MiB"
+        },
+        "postgres": {
+          "cpuPercent": 139.14,
+          "memory": "339.6MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.3,
+          "memory": "8.367MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 2,
+      "cache": false,
+      "scenario": "profile",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 80353,
+      "failed": 0,
+      "requestsPerSecond": 4017.65,
+      "duration": {
+        "avg": 6.114307277301432,
+        "min": 0.239055,
+        "med": 5.365096,
+        "p(95)": 12.688575799999997,
+        "p(99)": 21.27797436,
+        "max": 65.236143
+      },
+      "read": {
+        "p(99)": 21.27797436,
+        "max": 65.236143,
+        "avg": 6.114307277301432,
+        "min": 0.239055,
+        "med": 5.365096,
+        "p(95)": 12.688575799999997
+      },
+      "write": {
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 0.04385339109694641,
+      "statements": 96012,
+      "containers": {
+        "backend": {
+          "cpuPercent": 109.54,
+          "memory": "431MiB"
+        },
+        "postgres": {
+          "cpuPercent": 33.4,
+          "memory": "335.3MiB"
+        },
+        "redis": {
+          "cpuPercent": 0.35,
+          "memory": "8.027MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 2,
+      "cache": false,
+      "scenario": "post",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 57443,
+      "failed": 0,
+      "requestsPerSecond": 2872.15,
+      "duration": {
+        "p(95)": 17.13079979999998,
+        "p(99)": 26.73902474000001,
+        "max": 72.025222,
+        "avg": 8.579244373744407,
+        "min": 0.45872,
+        "med": 7.727742
+      },
+      "read": {
+        "min": 0.45872,
+        "med": 7.727742,
+        "p(95)": 17.13079979999998,
+        "p(99)": 26.73902474000001,
+        "max": 72.025222,
+        "avg": 8.579244373744407
+      },
+      "write": {
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 0.0719388905543575,
+      "statements": 143770,
+      "containers": {
+        "backend": {
+          "cpuPercent": 80.58,
+          "memory": "431.9MiB"
+        },
+        "postgres": {
+          "cpuPercent": 67.82,
+          "memory": "336MiB"
+        },
+        "redis": {
+          "cpuPercent": 0.36,
+          "memory": "8.051MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 2,
+      "cache": false,
+      "scenario": "trending",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 1427,
+      "failed": 0,
+      "requestsPerSecond": 71.35,
+      "duration": {
+        "max": 703.988495,
+        "avg": 350.5311006145761,
+        "min": 138.962814,
+        "med": 346.692495,
+        "p(95)": 464.9487297,
+        "p(99)": 544.4078581400001
+      },
+      "read": {
+        "avg": 350.5311006145761,
+        "min": 138.962814,
+        "med": 346.692495,
+        "p(95)": 464.9487297,
+        "p(99)": 544.4078581400001,
+        "max": 703.988495
+      },
+      "write": {
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 56.25839377338474,
+      "statements": 8296,
+      "containers": {
+        "backend": {
+          "cpuPercent": 8.44,
+          "memory": "435.7MiB"
+        },
+        "postgres": {
+          "cpuPercent": 184.79,
+          "memory": "375.8MiB"
+        },
+        "redis": {
+          "cpuPercent": 2.78,
+          "memory": "9.406MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 2,
+      "cache": false,
+      "scenario": "feed",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 15250,
+      "failed": 0,
+      "requestsPerSecond": 762.5,
+      "duration": {
+        "max": 94.05824,
+        "avg": 32.53618268557374,
+        "min": 2.923746,
+        "med": 31.343626,
+        "p(95)": 51.65912239999999,
+        "p(99)": 63.30125418000001
+      },
+      "read": {
+        "avg": 32.53618268557374,
+        "min": 2.923746,
+        "med": 31.343626,
+        "p(95)": 51.65912239999999,
+        "p(99)": 63.30125418000001,
+        "max": 94.05824
+      },
+      "write": {
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 0.8224708299724818,
+      "statements": 113364,
+      "containers": {
+        "backend": {
+          "cpuPercent": 66.11,
+          "memory": "439.1MiB"
+        },
+        "postgres": {
+          "cpuPercent": 104.96,
+          "memory": "339.1MiB"
+        },
+        "redis": {
+          "cpuPercent": 0.35,
+          "memory": "7.055MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 2,
+      "cache": false,
+      "scenario": "search",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 14433,
+      "failed": 0,
+      "requestsPerSecond": 721.65,
+      "duration": {
+        "avg": 34.42738969098609,
+        "min": 0.652814,
+        "med": 33.880815,
+        "p(95)": 64.00523559999999,
+        "p(99)": 78.35037988000003,
+        "max": 108.129817
+      },
+      "read": {
+        "min": 0.652814,
+        "med": 33.880815,
+        "p(95)": 64.00523559999999,
+        "p(99)": 78.35037988000003,
+        "max": 108.129817,
+        "avg": 34.42738969098609
+      },
+      "write": {
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 4.232774983713497,
+      "statements": 45989,
+      "containers": {
+        "backend": {
+          "cpuPercent": 38.74,
+          "memory": "440.4MiB"
+        },
+        "postgres": {
+          "cpuPercent": 134.74,
+          "memory": "341.4MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.26,
+          "memory": "6.191MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 2,
+      "cache": true,
+      "scenario": "profile",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 59360,
+      "failed": 0,
+      "requestsPerSecond": 2968,
+      "duration": {
+        "p(95)": 15.328762949999994,
+        "p(99)": 22.017553619999973,
+        "max": 62.554218,
+        "avg": 8.303606230559343,
+        "min": 0.517109,
+        "med": 7.6581150000000004
+      },
+      "read": {
+        "min": 0.517109,
+        "med": 7.6581150000000004,
+        "p(95)": 15.328762949999994,
+        "p(99)": 22.017553619999973,
+        "max": 62.554218,
+        "avg": 8.303606230559343
+      },
+      "write": {
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0
+      },
+      "cacheHitRatio": 0.9660326472675657,
+      "meanStatementMs": 0.11354906834429511,
+      "statements": 3497,
+      "containers": {
+        "backend": {
+          "cpuPercent": 139.58,
+          "memory": "433.1MiB"
+        },
+        "postgres": {
+          "cpuPercent": 0.73,
+          "memory": "333.1MiB"
+        },
+        "redis": {
+          "cpuPercent": 6.99,
+          "memory": "8.012MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 2,
+      "cache": true,
+      "scenario": "post",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 100849,
+      "failed": 0,
+      "requestsPerSecond": 5042.45,
+      "duration": {
+        "max": 44.251234,
+        "avg": 4.867960006603927,
+        "min": 0.207122,
+        "med": 4.180316,
+        "p(95)": 10.3148094,
+        "p(99)": 16.094491040000015
+      },
+      "read": {
+        "p(99)": 16.094491040000015,
+        "max": 44.251234,
+        "avg": 4.867960006603927,
+        "min": 0.207122,
+        "med": 4.180316,
+        "p(95)": 10.3148094
+      },
+      "write": {
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0
+      },
+      "cacheHitRatio": 0.9566655322565163,
+      "meanStatementMs": 0.06873262314244298,
+      "statements": 11036,
+      "containers": {
+        "backend": {
+          "cpuPercent": 127.54,
+          "memory": "439.4MiB"
+        },
+        "postgres": {
+          "cpuPercent": 4.3,
+          "memory": "334.6MiB"
+        },
+        "redis": {
+          "cpuPercent": 7.26,
+          "memory": "10.1MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 2,
+      "cache": true,
+      "scenario": "trending",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 31747,
+      "failed": 0,
+      "requestsPerSecond": 1587.35,
+      "duration": {
+        "p(99)": 33.08174636000002,
+        "max": 67.249253,
+        "avg": 15.573782165307028,
+        "min": 1.150886,
+        "med": 14.753677,
+        "p(95)": 25.90663939999999
+      },
+      "read": {
+        "max": 67.249253,
+        "avg": 15.573782165307028,
+        "min": 1.150886,
+        "med": 14.753677,
+        "p(95)": 25.90663939999999,
+        "p(99)": 33.08174636000002
+      },
+      "write": {
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0
+      },
+      "cacheHitRatio": 0.9995574645320838,
+      "meanStatementMs": 0.3802757965041337,
+      "statements": 116366,
+      "containers": {
+        "backend": {
+          "cpuPercent": 75.87,
+          "memory": "443.8MiB"
+        },
+        "postgres": {
+          "cpuPercent": 81.41,
+          "memory": "340.7MiB"
+        },
+        "redis": {
+          "cpuPercent": 5.39,
+          "memory": "10.24MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 2,
+      "cache": true,
+      "scenario": "feed",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 14740,
+      "failed": 0,
+      "requestsPerSecond": 737,
+      "duration": {
+        "avg": 33.636011736024386,
+        "min": 5.213805,
+        "med": 32.3775815,
+        "p(95)": 54.355282949999996,
+        "p(99)": 68.47258916000004,
+        "max": 114.176701
+      },
+      "read": {
+        "avg": 33.636011736024386,
+        "min": 5.213805,
+        "med": 32.3775815,
+        "p(95)": 54.355282949999996,
+        "p(99)": 68.47258916000004,
+        "max": 114.176701
+      },
+      "write": {
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0
+      },
+      "cacheHitRatio": 0.99724502727423,
+      "meanStatementMs": 1.1758259834057005,
+      "statements": 91899,
+      "containers": {
+        "backend": {
+          "cpuPercent": 58.64,
+          "memory": "447.9MiB"
+        },
+        "postgres": {
+          "cpuPercent": 114.48,
+          "memory": "342.3MiB"
+        },
+        "redis": {
+          "cpuPercent": 6.06,
+          "memory": "10.45MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 2,
+      "cache": true,
+      "scenario": "search",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 13384,
+      "failed": 0,
+      "requestsPerSecond": 669.2,
+      "duration": {
+        "med": 36.5467975,
+        "p(95)": 67.4877681,
+        "p(99)": 81.25899925,
+        "max": 112.373291,
+        "avg": 37.11984828227738,
+        "min": 0.702133
+      },
+      "read": {
+        "avg": 37.11984828227738,
+        "min": 0.702133,
+        "med": 36.5467975,
+        "p(95)": 67.4877681,
+        "p(99)": 81.25899925,
+        "max": 112.373291
+      },
+      "write": {
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 4.707821077655918,
+      "statements": 43036,
+      "containers": {
+        "backend": {
+          "cpuPercent": 34.22,
+          "memory": "449.9MiB"
+        },
+        "postgres": {
+          "cpuPercent": 137.72,
+          "memory": "342.9MiB"
+        },
+        "redis": {
+          "cpuPercent": 0.37,
+          "memory": "8.422MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 3,
+      "cache": false,
+      "scenario": "profile",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 69726,
+      "failed": 0,
+      "requestsPerSecond": 3486.3,
+      "duration": {
+        "med": 6.3093605,
+        "p(95)": 14.46090525,
+        "p(99)": 22.72382025,
+        "max": 67.920116,
+        "avg": 7.054702967544444,
+        "min": 0.31047
+      },
+      "read": {
+        "avg": 7.054702967544444,
+        "min": 0.31047,
+        "med": 6.3093605,
+        "p(95)": 14.46090525,
+        "p(99)": 22.72382025,
+        "max": 67.920116
+      },
+      "write": {
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 0.04822095551120353,
+      "statements": 86179,
+      "containers": {
+        "backend": {
+          "cpuPercent": 110.41,
+          "memory": "432.6MiB"
+        },
+        "postgres": {
+          "cpuPercent": 32.51,
+          "memory": "338.5MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.35,
+          "memory": "8.324MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 3,
+      "cache": false,
+      "scenario": "post",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 58784,
+      "failed": 0,
+      "requestsPerSecond": 2939.2,
+      "duration": {
+        "med": 7.5974415,
+        "p(95)": 16.510547999999993,
+        "p(99)": 26.223765739999987,
+        "max": 59.661813,
+        "avg": 8.385130317773587,
+        "min": 0.460878
+      },
+      "read": {
+        "p(95)": 16.510547999999993,
+        "p(99)": 26.223765739999987,
+        "max": 59.661813,
+        "avg": 8.385130317773587,
+        "min": 0.460878,
+        "med": 7.5974415
+      },
+      "write": {
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 0.06679827703330307,
+      "statements": 146412,
+      "containers": {
+        "backend": {
+          "cpuPercent": 83.9,
+          "memory": "433.8MiB"
+        },
+        "postgres": {
+          "cpuPercent": 66.08,
+          "memory": "339.7MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.27,
+          "memory": "7.98MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 3,
+      "cache": false,
+      "scenario": "trending",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 1412,
+      "failed": 0,
+      "requestsPerSecond": 70.6,
+      "duration": {
+        "min": 125.42558,
+        "med": 348.09059349999995,
+        "p(95)": 469.39298025,
+        "p(99)": 543.7050567900003,
+        "max": 686.321108,
+        "avg": 353.2035456118984
+      },
+      "read": {
+        "p(99)": 543.7050567900003,
+        "max": 686.321108,
+        "avg": 353.2035456118984,
+        "min": 125.42558,
+        "med": 348.09059349999995,
+        "p(95)": 469.39298025
+      },
+      "write": {
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 56.54332012457425,
+      "statements": 8220,
+      "containers": {
+        "backend": {
+          "cpuPercent": 6.72,
+          "memory": "439.5MiB"
+        },
+        "postgres": {
+          "cpuPercent": 187.36,
+          "memory": "385.6MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.21,
+          "memory": "8.07MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 3,
+      "cache": false,
+      "scenario": "feed",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 13812,
+      "failed": 0,
+      "requestsPerSecond": 690.6,
+      "duration": {
+        "min": 5.095023,
+        "med": 34.7293075,
+        "p(95)": 56.89105999999999,
+        "p(99)": 70.39024136999988,
+        "max": 115.757701,
+        "avg": 35.947861420720926
+      },
+      "read": {
+        "min": 5.095023,
+        "med": 34.7293075,
+        "p(95)": 56.89105999999999,
+        "p(99)": 70.39024136999988,
+        "max": 115.757701,
+        "avg": 35.947861420720926
+      },
+      "write": {
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 0.9497693508842351,
+      "statements": 104610,
+      "containers": {
+        "backend": {
+          "cpuPercent": 64.29,
+          "memory": "449.9MiB"
+        },
+        "postgres": {
+          "cpuPercent": 113.7,
+          "memory": "343.7MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.7,
+          "memory": "5.867MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 3,
+      "cache": false,
+      "scenario": "search",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 13924,
+      "failed": 0,
+      "requestsPerSecond": 696.2,
+      "duration": {
+        "max": 122.66201,
+        "avg": 35.68343016360235,
+        "min": 0.779514,
+        "med": 35.2380575,
+        "p(95)": 65.13397469999991,
+        "p(99)": 78.34704322000002
+      },
+      "read": {
+        "avg": 35.68343016360235,
+        "min": 0.779514,
+        "med": 35.2380575,
+        "p(95)": 65.13397469999991,
+        "p(99)": 78.34704322000002,
+        "max": 122.66201
+      },
+      "write": {
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 4.504083205701378,
+      "statements": 44691,
+      "containers": {
+        "backend": {
+          "cpuPercent": 34.17,
+          "memory": "443.4MiB"
+        },
+        "postgres": {
+          "cpuPercent": 135.97,
+          "memory": "344.6MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.23,
+          "memory": "5.574MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 3,
+      "cache": true,
+      "scenario": "profile",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 63782,
+      "failed": 0,
+      "requestsPerSecond": 3189.1,
+      "duration": {
+        "avg": 7.722361210513907,
+        "min": 0.403728,
+        "med": 7.131302,
+        "p(95)": 14.4049882,
+        "p(99)": 20.255154560000026,
+        "max": 68.723436
+      },
+      "read": {
+        "p(99)": 20.255154560000026,
+        "max": 68.723436,
+        "avg": 7.722361210513907,
+        "min": 0.403728,
+        "med": 7.131302,
+        "p(95)": 14.4049882
+      },
+      "write": {
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0
+      },
+      "cacheHitRatio": 0.9685692093421898,
+      "meanStatementMs": 0.11121027209504492,
+      "statements": 3451,
+      "containers": {
+        "backend": {
+          "cpuPercent": 141.26,
+          "memory": "433.9MiB"
+        },
+        "postgres": {
+          "cpuPercent": 0.64,
+          "memory": "335.9MiB"
+        },
+        "redis": {
+          "cpuPercent": 6.63,
+          "memory": "8.035MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 3,
+      "cache": true,
+      "scenario": "post",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 118734,
+      "failed": 0,
+      "requestsPerSecond": 5936.7,
+      "duration": {
+        "avg": 4.131140571815948,
+        "min": 0.195198,
+        "med": 3.5342925000000003,
+        "p(95)": 8.840984099999996,
+        "p(99)": 12.993997849999998,
+        "max": 48.841136
+      },
+      "read": {
+        "max": 48.841136,
+        "avg": 4.131140571815948,
+        "min": 0.195198,
+        "med": 3.5342925000000003,
+        "p(95)": 8.840984099999996,
+        "p(99)": 12.993997849999998
+      },
+      "write": {
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0
+      },
+      "cacheHitRatio": 0.9629831206012167,
+      "meanStatementMs": 0.06782627379010324,
+      "statements": 11034,
+      "containers": {
+        "backend": {
+          "cpuPercent": 124.15,
+          "memory": "438.3MiB"
+        },
+        "postgres": {
+          "cpuPercent": 4.4,
+          "memory": "337.1MiB"
+        },
+        "redis": {
+          "cpuPercent": 8.01,
+          "memory": "10.35MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 3,
+      "cache": true,
+      "scenario": "trending",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 33332,
+      "failed": 0,
+      "requestsPerSecond": 1666.6,
+      "duration": {
+        "avg": 14.864211693357774,
+        "min": 1.530521,
+        "med": 14.111394,
+        "p(95)": 24.5199487,
+        "p(99)": 31.051975230000004,
+        "max": 78.672755
+      },
+      "read": {
+        "avg": 14.864211693357774,
+        "min": 1.530521,
+        "med": 14.111394,
+        "p(95)": 24.5199487,
+        "p(99)": 31.051975230000004,
+        "max": 78.672755
+      },
+      "write": {
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0
+      },
+      "cacheHitRatio": 0.9993803291691453,
+      "meanStatementMs": 0.4334589727900064,
+      "statements": 122161,
+      "containers": {
+        "backend": {
+          "cpuPercent": 75.36,
+          "memory": "447.7MiB"
+        },
+        "postgres": {
+          "cpuPercent": 79.91,
+          "memory": "344.3MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.34,
+          "memory": "10.21MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 3,
+      "cache": true,
+      "scenario": "feed",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 14512,
+      "failed": 0,
+      "requestsPerSecond": 725.6,
+      "duration": {
+        "min": 4.822824,
+        "med": 33.232433,
+        "p(95)": 52.942292449999975,
+        "p(99)": 65.84864369999998,
+        "max": 112.046614,
+        "avg": 34.18523858020927
+      },
+      "read": {
+        "med": 33.232433,
+        "p(95)": 52.942292449999975,
+        "p(99)": 65.84864369999998,
+        "max": 112.046614,
+        "avg": 34.18523858020927,
+        "min": 4.822824
+      },
+      "write": {
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0
+      },
+      "cacheHitRatio": 0.9972076398972411,
+      "meanStatementMs": 1.3415618031846874,
+      "statements": 90684,
+      "containers": {
+        "backend": {
+          "cpuPercent": 52.1,
+          "memory": "451.9MiB"
+        },
+        "postgres": {
+          "cpuPercent": 118.21,
+          "memory": "347.5MiB"
+        },
+        "redis": {
+          "cpuPercent": 1.62,
+          "memory": "10.3MiB"
+        }
+      }
+    },
+    {
+      "experiment": "cache",
+      "repetition": 3,
+      "cache": true,
+      "scenario": "search",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 13627,
+      "failed": 0,
+      "requestsPerSecond": 681.35,
+      "duration": {
+        "p(95)": 66.02043109999998,
+        "p(99)": 79.91393257999997,
+        "max": 110.854487,
+        "avg": 36.46676285895654,
+        "min": 0.572573,
+        "med": 36.15279
+      },
+      "read": {
+        "max": 110.854487,
+        "avg": 36.46676285895654,
+        "min": 0.572573,
+        "med": 36.15279,
+        "p(95)": 66.02043109999998,
+        "p(99)": 79.91393257999997
+      },
+      "write": {
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0
+      },
+      "cacheHitRatio": null,
+      "meanStatementMs": 4.824699097796416,
+      "statements": 43611,
+      "containers": {
+        "backend": {
+          "cpuPercent": 31.82,
+          "memory": "453.6MiB"
+        },
+        "postgres": {
+          "cpuPercent": 142.06,
+          "memory": "347.3MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.15,
+          "memory": "8.266MiB"
+        }
+      }
+    },
+    {
+      "experiment": "scaling",
+      "repetition": 1,
+      "scenario": "mixed",
+      "vus": 1,
+      "seconds": 20,
+      "requests": 10945,
+      "failed": 0,
+      "requestsPerSecond": 547.25,
+      "duration": {
+        "avg": 1.7348263964367252,
+        "min": 0.273602,
+        "med": 2.076752,
+        "p(95)": 3.0783873999999996,
+        "p(99)": 4.323114319999995,
+        "max": 12.647262
+      },
+      "read": {
+        "max": 11.047441,
+        "avg": 1.6876809408841986,
+        "min": 0.273602,
+        "med": 1.9939165,
+        "p(95)": 3.02690745,
+        "p(99)": 3.9330286199999946
+      },
+      "write": {
+        "avg": 2.164141708217911,
+        "min": 0.884412,
+        "med": 2.196539,
+        "p(95)": 3.5643375999999987,
+        "p(99)": 5.615067000000008,
+        "max": 12.647262
+      },
+      "cacheHitRatio": 0.8532563891178895,
+      "meanStatementMs": 0.20917668302886022,
+      "statements": 44941,
+      "containers": {
+        "backend": {
+          "cpuPercent": 36.94,
+          "memory": "456.6MiB"
+        },
+        "postgres": {
+          "cpuPercent": 54.43,
+          "memory": "346.8MiB"
+        },
+        "redis": {
+          "cpuPercent": 2.61,
+          "memory": "8.109MiB"
+        }
+      }
+    },
+    {
+      "experiment": "scaling",
+      "repetition": 1,
+      "scenario": "mixed",
+      "vus": 10,
+      "seconds": 20,
+      "requests": 21796,
+      "failed": 0,
+      "requestsPerSecond": 1089.8,
+      "duration": {
+        "med": 7.7381075,
+        "p(95)": 21.59350825,
+        "p(99)": 27.573238999999997,
+        "max": 55.912837,
+        "avg": 9.028916659295291,
+        "min": 0.316045
+      },
+      "read": {
+        "avg": 8.654125581327643,
+        "min": 0.316045,
+        "med": 7.179284,
+        "p(95)": 21.292825599999997,
+        "p(99)": 27.416036559999995,
+        "max": 55.912837
+      },
+      "write": {
+        "avg": 12.322264932644813,
+        "min": 0.967002,
+        "med": 12.048977,
+        "p(95)": 23.738490999999993,
+        "p(99)": 28.99313249999998,
+        "max": 45.677422
+      },
+      "cacheHitRatio": 0.8605967928583237,
+      "meanStatementMs": 0.6207262958514542,
+      "statements": 88754,
+      "containers": {
+        "backend": {
+          "cpuPercent": 65.12,
+          "memory": "460.1MiB"
+        },
+        "postgres": {
+          "cpuPercent": 96.22,
+          "memory": "351.1MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.33,
+          "memory": "8.535MiB"
+        }
+      }
+    },
+    {
+      "experiment": "scaling",
+      "repetition": 1,
+      "scenario": "mixed",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 20749,
+      "failed": 0,
+      "requestsPerSecond": 1037.45,
+      "duration": {
+        "avg": 23.90363356484648,
+        "min": 0.290191,
+        "med": 21.750051,
+        "p(95)": 56.900042199999994,
+        "p(99)": 73.05106624000001,
+        "max": 110.985161
+      },
+      "read": {
+        "max": 110.985161,
+        "avg": 23.467593701171104,
+        "min": 0.290191,
+        "med": 20.298895,
+        "p(95)": 57.39210025,
+        "p(99)": 73.4978441
+      },
+      "write": {
+        "min": 1.378427,
+        "med": 27.168792,
+        "p(95)": 52.011976399999995,
+        "p(99)": 65.76202259999992,
+        "max": 92.475613,
+        "avg": 27.709221048288807
+      },
+      "cacheHitRatio": 0.8506272362805535,
+      "meanStatementMs": 1.6356516646664236,
+      "statements": 84823,
+      "containers": {
+        "backend": {
+          "cpuPercent": 66.97,
+          "memory": "461.4MiB"
+        },
+        "postgres": {
+          "cpuPercent": 101.27,
+          "memory": "387.6MiB"
+        },
+        "redis": {
+          "cpuPercent": 4.6,
+          "memory": "9.484MiB"
+        }
+      }
+    },
+    {
+      "experiment": "scaling",
+      "repetition": 1,
+      "scenario": "mixed",
+      "vus": 50,
+      "seconds": 20,
+      "requests": 20739,
+      "failed": 0,
+      "requestsPerSecond": 1036.95,
+      "duration": {
+        "avg": 47.84298949201993,
+        "min": 0.392084,
+        "med": 48.139706,
+        "p(95)": 107.11157149999997,
+        "p(99)": 135.67396259999987,
+        "max": 247.667067
+      },
+      "read": {
+        "med": 46.386137500000004,
+        "p(95)": 107.56115820000002,
+        "p(99)": 136.09894132999995,
+        "max": 247.667067,
+        "avg": 46.56671782989531,
+        "min": 0.392084
+      },
+      "write": {
+        "max": 170.287989,
+        "avg": 59.624733617168054,
+        "min": 1.930156,
+        "med": 57.880168,
+        "p(95)": 104.41912789999998,
+        "p(99)": 128.98223058
+      },
+      "cacheHitRatio": 0.8457994697726976,
+      "meanStatementMs": 1.6656121905888794,
+      "statements": 84092,
+      "containers": {
+        "backend": {
+          "cpuPercent": 68.89,
+          "memory": "464.4MiB"
+        },
+        "postgres": {
+          "cpuPercent": 96.42,
+          "memory": "389.6MiB"
+        },
+        "redis": {
+          "cpuPercent": 4.53,
+          "memory": "9.984MiB"
+        }
+      }
+    },
+    {
+      "experiment": "scaling",
+      "repetition": 1,
+      "scenario": "mixed",
+      "vus": 100,
+      "seconds": 20,
+      "requests": 19688,
+      "failed": 0,
+      "requestsPerSecond": 984.4,
+      "duration": {
+        "p(95)": 243.7222564,
+        "p(99)": 332.10166061000126,
+        "max": 590.634079,
+        "avg": 100.51211500716134,
+        "min": 0.260128,
+        "med": 95.578127
+      },
+      "read": {
+        "med": 94.0845635,
+        "p(95)": 244.27443564999996,
+        "p(99)": 337.39466673999993,
+        "max": 590.634079,
+        "avg": 98.4756240494343,
+        "min": 0.260128
+      },
+      "write": {
+        "p(95)": 240.0030968,
+        "p(99)": 305.51364077999983,
+        "max": 519.781912,
+        "avg": 118.64385039537218,
+        "min": 2.42652,
+        "med": 104.12162649999999
+      },
+      "cacheHitRatio": 0.8328111116307347,
+      "meanStatementMs": 1.9952526517861684,
+      "statements": 78604,
+      "containers": {
+        "backend": {
+          "cpuPercent": 64.63,
+          "memory": "474.4MiB"
+        },
+        "postgres": {
+          "cpuPercent": 96.09,
+          "memory": "393MiB"
+        },
+        "redis": {
+          "cpuPercent": 2.21,
+          "memory": "10.49MiB"
+        }
+      }
+    },
+    {
+      "experiment": "scaling",
+      "repetition": 2,
+      "scenario": "mixed",
+      "vus": 1,
+      "seconds": 20,
+      "requests": 10434,
+      "failed": 0,
+      "requestsPerSecond": 521.7,
+      "duration": {
+        "max": 11.267299,
+        "avg": 1.8238574214107828,
+        "min": 0.291853,
+        "med": 2.147767,
+        "p(95)": 3.5144532500000003,
+        "p(99)": 4.219818170000001
+      },
+      "read": {
+        "p(95)": 3.5358404999999995,
+        "p(99)": 4.108489700000002,
+        "max": 11.267299,
+        "avg": 1.7993576661333388,
+        "min": 0.291853,
+        "med": 2.152626
+      },
+      "write": {
+        "p(99)": 5.095633500000004,
+        "max": 7.676738,
+        "avg": 2.0407461898016974,
+        "min": 0.870236,
+        "med": 2.142112,
+        "p(95)": 2.9237835999999993
+      },
+      "cacheHitRatio": 0.8171944189155318,
+      "meanStatementMs": 0.2220283293546517,
+      "statements": 44906,
+      "containers": {
+        "backend": {
+          "cpuPercent": 33.74,
+          "memory": "475.6MiB"
+        },
+        "postgres": {
+          "cpuPercent": 59.65,
+          "memory": "393.7MiB"
+        },
+        "redis": {
+          "cpuPercent": 2.53,
+          "memory": "10.29MiB"
+        }
+      }
+    },
+    {
+      "experiment": "scaling",
+      "repetition": 2,
+      "scenario": "mixed",
+      "vus": 10,
+      "seconds": 20,
+      "requests": 19283,
+      "failed": 0,
+      "requestsPerSecond": 964.15,
+      "duration": {
+        "avg": 10.199592595965337,
+        "min": 0.337654,
+        "med": 8.724726,
+        "p(95)": 24.5190546,
+        "p(99)": 32.00024622,
+        "max": 56.320244
+      },
+      "read": {
+        "med": 8.1376895,
+        "p(95)": 24.677707449999986,
+        "p(99)": 32.15260246999995,
+        "max": 56.320244,
+        "avg": 9.9448384766139,
+        "min": 0.337654
+      },
+      "write": {
+        "min": 0.89188,
+        "med": 12.147054,
+        "p(95)": 23.0248682,
+        "p(99)": 27.881139159999996,
+        "max": 40.873286,
+        "avg": 12.444799638676866
+      },
+      "cacheHitRatio": 0.8469240441484656,
+      "meanStatementMs": 0.9017544544409223,
+      "statements": 78272,
+      "containers": {
+        "backend": {
+          "cpuPercent": 59.17,
+          "memory": "476.3MiB"
+        },
+        "postgres": {
+          "cpuPercent": 108.28,
+          "memory": "396.4MiB"
+        },
+        "redis": {
+          "cpuPercent": 6.18,
+          "memory": "10.24MiB"
+        }
+      }
+    },
+    {
+      "experiment": "scaling",
+      "repetition": 2,
+      "scenario": "mixed",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 17775,
+      "failed": 0,
+      "requestsPerSecond": 888.75,
+      "duration": {
+        "p(99)": 92.54734389999997,
+        "max": 150.006275,
+        "avg": 27.89643318632921,
+        "min": 0.336137,
+        "med": 23.872708,
+        "p(95)": 71.4155631
+      },
+      "read": {
+        "avg": 27.721312333312504,
+        "min": 0.336137,
+        "med": 22.626586,
+        "p(95)": 73.089981,
+        "p(99)": 93.53812339999995,
+        "max": 150.006275
+      },
+      "write": {
+        "min": 1.837784,
+        "med": 28.867072,
+        "p(95)": 53.68872505,
+        "p(99)": 66.06354994999998,
+        "max": 108.616969,
+        "avg": 29.437284308158784
+      },
+      "cacheHitRatio": 0.842635974740273,
+      "meanStatementMs": 2.357988740917101,
+      "statements": 72664,
+      "containers": {
+        "backend": {
+          "cpuPercent": 57.29,
+          "memory": "477.6MiB"
+        },
+        "postgres": {
+          "cpuPercent": 106.99,
+          "memory": "400.5MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.65,
+          "memory": "10.19MiB"
+        }
+      }
+    },
+    {
+      "experiment": "scaling",
+      "repetition": 2,
+      "scenario": "mixed",
+      "vus": 50,
+      "seconds": 20,
+      "requests": 19468,
+      "failed": 0,
+      "requestsPerSecond": 973.4,
+      "duration": {
+        "avg": 50.935992003390474,
+        "min": 0.33354,
+        "med": 51.763966499999995,
+        "p(95)": 114.05067559999999,
+        "p(99)": 146.18857262999984,
+        "max": 243.387967
+      },
+      "read": {
+        "p(99)": 147.15542056000004,
+        "max": 243.387967,
+        "avg": 49.90252437493645,
+        "min": 0.33354,
+        "med": 50.574231,
+        "p(95)": 114.68681459999999
+      },
+      "write": {
+        "min": 2.146139,
+        "med": 58.449647,
+        "p(95)": 104.16420439999999,
+        "p(99)": 132.73267959999995,
+        "max": 164.736665,
+        "avg": 60.64440787239713
+      },
+      "cacheHitRatio": 0.8439660372105972,
+      "meanStatementMs": 2.075393648646236,
+      "statements": 78374,
+      "containers": {
+        "backend": {
+          "cpuPercent": 68.16,
+          "memory": "478.9MiB"
+        },
+        "postgres": {
+          "cpuPercent": 96.64,
+          "memory": "294MiB"
+        },
+        "redis": {
+          "cpuPercent": 4.08,
+          "memory": "10.26MiB"
+        }
+      }
+    },
+    {
+      "experiment": "scaling",
+      "repetition": 2,
+      "scenario": "mixed",
+      "vus": 100,
+      "seconds": 20,
+      "requests": 18107,
+      "failed": 0,
+      "requestsPerSecond": 905.35,
+      "duration": {
+        "avg": 108.98439219058808,
+        "min": 0.396795,
+        "med": 106.070862,
+        "p(95)": 256.9760961,
+        "p(99)": 343.9515047999999,
+        "max": 627.540153
+      },
+      "read": {
+        "avg": 106.51280184480157,
+        "min": 0.396795,
+        "med": 103.894461,
+        "p(95)": 257.37670794999997,
+        "p(99)": 346.42532041000004,
+        "max": 627.540153
+      },
+      "write": {
+        "med": 115.57155,
+        "p(95)": 251.41154599999996,
+        "p(99)": 307.56613827999996,
+        "max": 369.598459,
+        "avg": 131.75424932994932,
+        "min": 3.858482
+      },
+      "cacheHitRatio": 0.8380005874865367,
+      "meanStatementMs": 2.2291470220522216,
+      "statements": 74641,
+      "containers": {
+        "backend": {
+          "cpuPercent": 60.47,
+          "memory": "483.6MiB"
+        },
+        "postgres": {
+          "cpuPercent": 107.24,
+          "memory": "296.9MiB"
+        },
+        "redis": {
+          "cpuPercent": 4.06,
+          "memory": "10.19MiB"
+        }
+      }
+    },
+    {
+      "experiment": "scaling",
+      "repetition": 3,
+      "scenario": "mixed",
+      "vus": 1,
+      "seconds": 20,
+      "requests": 11249,
+      "failed": 0,
+      "requestsPerSecond": 562.45,
+      "duration": {
+        "avg": 1.6852741038314465,
+        "min": 0.281449,
+        "med": 1.855954,
+        "p(95)": 4.021836400000001,
+        "p(99)": 4.5867890800000035,
+        "max": 11.049661
+      },
+      "read": {
+        "min": 0.281449,
+        "med": 1.312951,
+        "p(95)": 4.064569199999999,
+        "p(99)": 4.592679680000002,
+        "max": 11.049661,
+        "avg": 1.6533283857692689
+      },
+      "write": {
+        "p(95)": 2.7856847499999997,
+        "p(99)": 4.2711455,
+        "max": 8.623926,
+        "avg": 1.975333208781362,
+        "min": 0.862219,
+        "med": 2.1208735
+      },
+      "cacheHitRatio": 0.8473496036064044,
+      "meanStatementMs": 0.19236550780281875,
+      "statements": 47611,
+      "containers": {
+        "backend": {
+          "cpuPercent": 36.14,
+          "memory": "485.7MiB"
+        },
+        "postgres": {
+          "cpuPercent": 57.45,
+          "memory": "296.5MiB"
+        },
+        "redis": {
+          "cpuPercent": 2.78,
+          "memory": "10.32MiB"
+        }
+      }
+    },
+    {
+      "experiment": "scaling",
+      "repetition": 3,
+      "scenario": "mixed",
+      "vus": 10,
+      "seconds": 20,
+      "requests": 18412,
+      "failed": 0,
+      "requestsPerSecond": 920.6,
+      "duration": {
+        "avg": 10.69930608657401,
+        "min": 0.334175,
+        "med": 8.5923885,
+        "p(95)": 27.607891650000006,
+        "p(99)": 35.81941074,
+        "max": 60.122762
+      },
+      "read": {
+        "max": 60.122762,
+        "avg": 10.558506121377153,
+        "min": 0.334175,
+        "med": 8.002424,
+        "p(95)": 28.163758199999997,
+        "p(99)": 36.214367419999995
+      },
+      "write": {
+        "min": 0.854068,
+        "med": 11.466604,
+        "p(95)": 22.72422,
+        "p(99)": 29.50705160000002,
+        "max": 50.437962,
+        "avg": 11.933789388859415
+      },
+      "cacheHitRatio": 0.8626300851466414,
+      "meanStatementMs": 0.9638051634842383,
+      "statements": 77090,
+      "containers": {
+        "backend": {
+          "cpuPercent": 57.22,
+          "memory": "486.6MiB"
+        },
+        "postgres": {
+          "cpuPercent": 111.78,
+          "memory": "298.2MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.76,
+          "memory": "10.46MiB"
+        }
+      }
+    },
+    {
+      "experiment": "scaling",
+      "repetition": 3,
+      "scenario": "mixed",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 18535,
+      "failed": 0,
+      "requestsPerSecond": 926.75,
+      "duration": {
+        "avg": 26.758678190558275,
+        "min": 0.360268,
+        "med": 23.376507,
+        "p(95)": 68.12064609999999,
+        "p(99)": 92.24971545999999,
+        "max": 601.083837
+      },
+      "read": {
+        "avg": 26.56260573213955,
+        "min": 0.360268,
+        "med": 21.947498,
+        "p(95)": 69.69875069999999,
+        "p(99)": 93.58872992000003,
+        "max": 601.083837
+      },
+      "write": {
+        "p(95)": 51.412690500000004,
+        "p(99)": 64.52404725000007,
+        "max": 85.528362,
+        "avg": 28.542019139978237,
+        "min": 1.468592,
+        "med": 27.8756095
+      },
+      "cacheHitRatio": 0.8530398925968546,
+      "meanStatementMs": 2.2632449713194815,
+      "statements": 76219,
+      "containers": {
+        "backend": {
+          "cpuPercent": 60.6,
+          "memory": "487.6MiB"
+        },
+        "postgres": {
+          "cpuPercent": 110.71,
+          "memory": "308.7MiB"
+        },
+        "redis": {
+          "cpuPercent": 4.55,
+          "memory": "10.43MiB"
+        }
+      }
+    },
+    {
+      "experiment": "scaling",
+      "repetition": 3,
+      "scenario": "mixed",
+      "vus": 50,
+      "seconds": 20,
+      "requests": 18485,
+      "failed": 0,
+      "requestsPerSecond": 924.25,
+      "duration": {
+        "p(95)": 120.55161960000001,
+        "p(99)": 155.75841844,
+        "max": 269.123954,
+        "avg": 53.59575244966165,
+        "min": 0.337677,
+        "med": 53.675938
+      },
+      "read": {
+        "med": 52.738749,
+        "p(95)": 122.52541799999995,
+        "p(99)": 157.64804052000005,
+        "max": 269.123954,
+        "avg": 52.7461578104343,
+        "min": 0.337677
+      },
+      "write": {
+        "avg": 61.710060154109605,
+        "min": 3.868431,
+        "med": 58.799929500000005,
+        "p(95)": 108.7942685,
+        "p(99)": 135.29620894,
+        "max": 187.065046
+      },
+      "cacheHitRatio": 0.847543212274228,
+      "meanStatementMs": 2.2861805712758496,
+      "statements": 75769,
+      "containers": {
+        "backend": {
+          "cpuPercent": 61.95,
+          "memory": "488.6MiB"
+        },
+        "postgres": {
+          "cpuPercent": 105.46,
+          "memory": "311.4MiB"
+        },
+        "redis": {
+          "cpuPercent": 6.84,
+          "memory": "10.41MiB"
+        }
+      }
+    },
+    {
+      "experiment": "scaling",
+      "repetition": 3,
+      "scenario": "mixed",
+      "vus": 100,
+      "seconds": 20,
+      "requests": 18523,
+      "failed": 0,
+      "requestsPerSecond": 926.15,
+      "duration": {
+        "p(95)": 254.72863389999998,
+        "p(99)": 364.3712657399997,
+        "max": 1111.607053,
+        "avg": 106.7309155701019,
+        "min": 0.346547,
+        "med": 100.046245
+      },
+      "read": {
+        "p(95)": 255.8694945999999,
+        "p(99)": 371.86684160000004,
+        "max": 1111.607053,
+        "avg": 105.21308681968935,
+        "min": 0.346547,
+        "med": 98.826829
+      },
+      "write": {
+        "avg": 120.62687078015357,
+        "min": 1.337853,
+        "med": 107.36836149999999,
+        "p(95)": 239.50804074999988,
+        "p(99)": 311.83631549,
+        "max": 439.186432
+      },
+      "cacheHitRatio": 0.8379725003593158,
+      "meanStatementMs": 2.34154927819529,
+      "statements": 76378,
+      "containers": {
+        "backend": {
+          "cpuPercent": 61.54,
+          "memory": "493.4MiB"
+        },
+        "postgres": {
+          "cpuPercent": 107.93,
+          "memory": "311.8MiB"
+        },
+        "redis": {
+          "cpuPercent": 4.82,
+          "memory": "12.2MiB"
+        }
+      }
+    },
+    {
+      "experiment": "writes",
+      "repetition": 1,
+      "scenario": "create",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 15976,
+      "failed": 0,
+      "requestsPerSecond": 798.8,
+      "duration": {
+        "p(99)": 54.09245325,
+        "max": 90.786654,
+        "avg": 31.000992418440077,
+        "min": 4.246774,
+        "med": 30.585963,
+        "p(95)": 44.64175325
+      },
+      "read": {
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0
+      },
+      "write": {
+        "p(95)": 44.64175325,
+        "p(99)": 54.09245325,
+        "max": 90.786654,
+        "avg": 31.000992418440077,
+        "min": 4.246774,
+        "med": 30.585963
+      },
+      "cacheHitRatio": 0.9992395051713648,
+      "meanStatementMs": 0.17731354584722367,
+      "statements": 218083,
+      "containers": {
+        "backend": {
+          "cpuPercent": 79.84,
+          "memory": "496.1MiB"
+        },
+        "postgres": {
+          "cpuPercent": 86.41,
+          "memory": "317.2MiB"
+        },
+        "redis": {
+          "cpuPercent": 5.79,
+          "memory": "10.54MiB"
+        }
+      }
+    },
+    {
+      "experiment": "writes",
+      "repetition": 1,
+      "scenario": "interact",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 20703,
+      "failed": 0,
+      "requestsPerSecond": 1035.15,
+      "duration": {
+        "p(99)": 53.61321845999997,
+        "max": 81.760468,
+        "avg": 23.903211094285822,
+        "min": 1.425971,
+        "med": 23.358668,
+        "p(95)": 42.7152913
+      },
+      "read": {
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0
+      },
+      "write": {
+        "max": 81.760468,
+        "avg": 23.903211094285822,
+        "min": 1.425971,
+        "med": 23.358668,
+        "p(95)": 42.7152913,
+        "p(99)": 53.61321845999997
+      },
+      "cacheHitRatio": 0.9980593075609377,
+      "meanStatementMs": 0.1676830789841407,
+      "statements": 159589,
+      "containers": {
+        "backend": {
+          "cpuPercent": 87.89,
+          "memory": "497.7MiB"
+        },
+        "postgres": {
+          "cpuPercent": 76.39,
+          "memory": "328.6MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.98,
+          "memory": "10.58MiB"
+        }
+      }
+    },
+    {
+      "experiment": "writes",
+      "repetition": 2,
+      "scenario": "create",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 15637,
+      "failed": 0,
+      "requestsPerSecond": 781.85,
+      "duration": {
+        "avg": 31.698195321864794,
+        "min": 5.202257,
+        "med": 31.145136,
+        "p(95)": 46.02882099999999,
+        "p(99)": 56.59380739999999,
+        "max": 96.323206
+      },
+      "read": {
+        "max": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0
+      },
+      "write": {
+        "med": 31.145136,
+        "p(95)": 46.02882099999999,
+        "p(99)": 56.59380739999999,
+        "max": 96.323206,
+        "avg": 31.698195321864794,
+        "min": 5.202257
+      },
+      "cacheHitRatio": 1,
+      "meanStatementMs": 0.19132486418474118,
+      "statements": 215263,
+      "containers": {
+        "backend": {
+          "cpuPercent": 71.37,
+          "memory": "498.5MiB"
+        },
+        "postgres": {
+          "cpuPercent": 99.09,
+          "memory": "350.6MiB"
+        },
+        "redis": {
+          "cpuPercent": 2.61,
+          "memory": "9.867MiB"
+        }
+      }
+    },
+    {
+      "experiment": "writes",
+      "repetition": 2,
+      "scenario": "interact",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 20490,
+      "failed": 0,
+      "requestsPerSecond": 1024.5,
+      "duration": {
+        "min": 1.675947,
+        "med": 23.521105,
+        "p(95)": 43.12268995,
+        "p(99)": 55.039614160000006,
+        "max": 110.56938,
+        "avg": 24.138817145339104
+      },
+      "read": {
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0
+      },
+      "write": {
+        "avg": 24.138817145339104,
+        "min": 1.675947,
+        "med": 23.521105,
+        "p(95)": 43.12268995,
+        "p(99)": 55.039614160000006,
+        "max": 110.56938
+      },
+      "cacheHitRatio": 0.9980726114148606,
+      "meanStatementMs": 0.19664373940194774,
+      "statements": 157411,
+      "containers": {
+        "backend": {
+          "cpuPercent": 87.14,
+          "memory": "499.3MiB"
+        },
+        "postgres": {
+          "cpuPercent": 77.54,
+          "memory": "351.9MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.77,
+          "memory": "8.375MiB"
+        }
+      }
+    },
+    {
+      "experiment": "writes",
+      "repetition": 3,
+      "scenario": "create",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 15037,
+      "failed": 0,
+      "requestsPerSecond": 751.85,
+      "duration": {
+        "med": 32.601746,
+        "p(95)": 47.41749179999999,
+        "p(99)": 57.31182655999993,
+        "max": 124.448778,
+        "avg": 32.95474508685247,
+        "min": 3.756415
+      },
+      "read": {
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0
+      },
+      "write": {
+        "avg": 32.95474508685247,
+        "min": 3.756415,
+        "med": 32.601746,
+        "p(95)": 47.41749179999999,
+        "p(99)": 57.31182655999993,
+        "max": 124.448778
+      },
+      "cacheHitRatio": 0.9999469833527728,
+      "meanStatementMs": 0.20643452400676923,
+      "statements": 208587,
+      "containers": {
+        "backend": {
+          "cpuPercent": 78.33,
+          "memory": "500.5MiB"
+        },
+        "postgres": {
+          "cpuPercent": 86.4,
+          "memory": "359.1MiB"
+        },
+        "redis": {
+          "cpuPercent": 3.77,
+          "memory": "8.09MiB"
+        }
+      }
+    },
+    {
+      "experiment": "writes",
+      "repetition": 3,
+      "scenario": "interact",
+      "vus": 25,
+      "seconds": 20,
+      "requests": 20677,
+      "failed": 0,
+      "requestsPerSecond": 1033.85,
+      "duration": {
+        "med": 23.270456,
+        "p(95)": 42.992222800000015,
+        "p(99)": 54.150040160000025,
+        "max": 103.892487,
+        "avg": 23.935789743966826,
+        "min": 1.012357
+      },
+      "read": {
+        "max": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0
+      },
+      "write": {
+        "avg": 23.935789743966826,
+        "min": 1.012357,
+        "med": 23.270456,
+        "p(95)": 42.992222800000015,
+        "p(99)": 54.150040160000025,
+        "max": 103.892487
+      },
+      "cacheHitRatio": 0.998094867807154,
+      "meanStatementMs": 0.16572932256255501,
+      "statements": 158701,
+      "containers": {
+        "backend": {
+          "cpuPercent": 85.86,
+          "memory": "501.2MiB"
+        },
+        "postgres": {
+          "cpuPercent": 76.16,
+          "memory": "367.1MiB"
+        },
+        "redis": {
+          "cpuPercent": 6.56,
+          "memory": "7.98MiB"
+        }
+      }
+    }
+  ],
+  "dataset": {
+    "users": 10000,
+    "posts": 100732,
+    "interactions": 501402,
+    "follows": 401467
+  },
+  "applicationVersion": {
+    "build": {
+      "artifact": "pulsenet-backend",
+      "name": "PulseNet Backend",
+      "time": "1980-02-01T00:00:00Z",
+      "version": "1.0.0",
+      "group": "com.pulsenet"
+    }
+  },
+  "finishedAt": "2027-01-01T00:32:54.126Z"
+}

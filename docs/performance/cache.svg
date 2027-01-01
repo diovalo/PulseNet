@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 412" role="img" aria-label="Requests per second" font-family="system-ui, sans-serif" font-size="14">
+<rect width="760" height="412" fill="#ffffff"/>
+<text x="24" y="34" font-size="18" font-weight="600" fill="#171c30">Requests per second</text>
+<rect x="24" y="52" width="12" height="12" rx="2" fill="#3d4fe0"/><text x="42" y="63" fill="#171c30">With cache</text>
+<rect x="136" y="52" width="12" height="12" rx="2" fill="#d98a2b"/><text x="154" y="63" fill="#171c30">Without cache</text>
+<text x="138" y="112" text-anchor="end" fill="#171c30">Public profile</text>
+<path d="M150 88h287.3843636363636q4 0 4 4v10q0 4 -4 4h-287.3843636363636z" fill="#3d4fe0"/><text x="449.3843636363636" y="102" fill="#171c30">3,082</text>
+<path d="M150 108h375.85054545454545q4 0 4 4v10q0 4 -4 4h-375.85054545454545z" fill="#d98a2b"/><text x="537.8505454545455" y="122" fill="#171c30">4,018</text>
+<text x="138" y="170" text-anchor="end" fill="#171c30">Post detail</text>
+<path d="M150 146h488.0287272727273q4 0 4 4v10q0 4 -4 4h-488.0287272727273z" fill="#3d4fe0"/><text x="650.0287272727273" y="160" fill="#171c30">5,204</text>
+<path d="M150 166h273.888q4 0 4 4v10q0 4 -4 4h-273.888z" fill="#d98a2b"/><text x="435.888" y="180" fill="#171c30">2,939</text>
+<text x="138" y="228" text-anchor="end" fill="#171c30">Trending feed</text>
+<path d="M150 204h146.07672727272725q4 0 4 4v10q0 4 -4 4h-146.07672727272725z" fill="#3d4fe0"/><text x="308.0767272727272" y="218" fill="#171c30">1,587</text>
+<path d="M150 224h2.745818181818181q4 0 4 4v10q0 4 -4 4h-2.745818181818181z" fill="#d98a2b"/><text x="164.74581818181818" y="238" fill="#171c30">71</text>
+<text x="138" y="286" text-anchor="end" fill="#171c30">Following feed</text>
+<path d="M150 262h65.13636363636364q4 0 4 4v10q0 4 -4 4h-65.13636363636364z" fill="#3d4fe0"/><text x="227.13636363636363" y="276" fill="#171c30">731</text>
+<path d="M150 282h68.0909090909091q4 0 4 4v10q0 4 -4 4h-68.0909090909091z" fill="#d98a2b"/><text x="230.0909090909091" y="296" fill="#171c30">763</text>
+<text x="138" y="344" text-anchor="end" fill="#171c30">Search</text>
+<path d="M150 320h60.41854545454545q4 0 4 4v10q0 4 -4 4h-60.41854545454545z" fill="#3d4fe0"/><text x="222.41854545454544" y="334" fill="#171c30">681</text>
+<path d="M150 340h64.22872727272727q4 0 4 4v10q0 4 -4 4h-64.22872727272727z" fill="#d98a2b"/><text x="226.22872727272727" y="354" fill="#171c30">722</text>
+<line x1="150" x2="150" y1="80" y2="366" stroke="#566080"/>
+<text x="24" y="396" font-size="12" fill="#566080">25 virtual users, median of 3 runs of 20s, everything on one 2-core machine</text>
+</svg>

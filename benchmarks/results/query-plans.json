@@ -1,0 +1,314 @@
+{
+  "measuredAt": "2026-12-31T23:59:41.785Z",
+  "runs": 5,
+  "indexes": {
+    "Following feed": {
+      "without": {
+        "ms": 599.726,
+        "buffers": 330056,
+        "nodes": [
+          "Index Only Scan users_pkey",
+          "Index Only Scan follows_pkey",
+          "Index Scan users_pkey",
+          "Seq Scan posts",
+          "Bitmap Heap Scan reposts",
+          "Bitmap Index Scan reposts_pkey",
+          "Index Scan profiles_pkey",
+          "Index Scan posts_pkey",
+          "Seq Scan blocks"
+        ]
+      },
+      "with": {
+        "ms": 0.904,
+        "buffers": 607,
+        "nodes": [
+          "Index Only Scan users_pkey",
+          "Index Only Scan follows_pkey",
+          "Index Scan users_pkey",
+          "Index Only Scan ix_posts_author_timeline",
+          "Index Only Scan ix_reposts_user_timeline",
+          "Index Scan profiles_pkey",
+          "Index Scan posts_pkey",
+          "Seq Scan blocks"
+        ]
+      },
+      "factor": 663.4137168141592
+    },
+    "Latest feed": {
+      "without": {
+        "ms": 0.174,
+        "buffers": 67,
+        "nodes": [
+          "Index Scan posts_pkey",
+          "Seq Scan blocks",
+          "Index Scan users_pkey"
+        ]
+      },
+      "with": {
+        "ms": 0.152,
+        "buffers": 64,
+        "nodes": [
+          "Index Scan ix_posts_latest",
+          "Seq Scan blocks",
+          "Index Scan users_pkey"
+        ]
+      },
+      "factor": 1.144736842105263
+    },
+    "Posts of one profile": {
+      "without": {
+        "ms": 0.798,
+        "buffers": 655,
+        "nodes": [
+          "Index Scan posts_pkey"
+        ]
+      },
+      "with": {
+        "ms": 0.03,
+        "buffers": 4,
+        "nodes": [
+          "Index Only Scan ix_posts_author_timeline"
+        ]
+      },
+      "factor": 26.6
+    },
+    "Replies to a post": {
+      "without": {
+        "ms": 15.314,
+        "buffers": 8035,
+        "nodes": [
+          "Seq Scan posts",
+          "Index Scan users_pkey"
+        ]
+      },
+      "with": {
+        "ms": 0.036,
+        "buffers": 22,
+        "nodes": [
+          "Index Scan ix_posts_parent",
+          "Index Scan users_pkey"
+        ]
+      },
+      "factor": 425.3888888888889
+    },
+    "Full-text search": {
+      "without": {
+        "ms": 21.851,
+        "buffers": 9952,
+        "nodes": [
+          "Seq Scan posts",
+          "Index Scan users_pkey"
+        ]
+      },
+      "with": {
+        "ms": 1.109,
+        "buffers": 2583,
+        "nodes": [
+          "Bitmap Heap Scan posts",
+          "Bitmap Index Scan ix_posts_search",
+          "Index Scan users_pkey"
+        ]
+      },
+      "factor": 19.703336339044185
+    },
+    "User search": {
+      "without": {
+        "ms": 3.193,
+        "buffers": 1571,
+        "nodes": [
+          "Seq Scan users",
+          "Seq Scan profiles",
+          "Index Only Scan users_pkey",
+          "Index Scan profiles_pkey"
+        ]
+      },
+      "with": {
+        "ms": 0.831,
+        "buffers": 1289,
+        "nodes": [
+          "Bitmap Heap Scan users",
+          "Bitmap Index Scan ix_users_username_trgm",
+          "Bitmap Heap Scan profiles",
+          "Bitmap Index Scan ix_profiles_display_trgm",
+          "Index Only Scan users_pkey",
+          "Index Scan profiles_pkey"
+        ]
+      },
+      "factor": 3.8423586040914564
+    },
+    "Posts with a hashtag": {
+      "without": {
+        "ms": 0.068,
+        "buffers": 89,
+        "nodes": [
+          "Seq Scan hashtags",
+          "Index Only Scan post_hashtags_pkey",
+          "Index Scan posts_pkey"
+        ]
+      },
+      "with": {
+        "ms": 0.074,
+        "buffers": 89,
+        "nodes": [
+          "Seq Scan hashtags",
+          "Index Only Scan ix_post_hashtags_tag",
+          "Index Scan posts_pkey"
+        ]
+      },
+      "factor": 0.9189189189189191
+    },
+    "Notifications": {
+      "without": {
+        "ms": 0.104,
+        "buffers": 14,
+        "nodes": [
+          "Index Scan notifications_pkey"
+        ]
+      },
+      "with": {
+        "ms": 0.036,
+        "buffers": 4,
+        "nodes": [
+          "Index Only Scan ix_notifications_recipient"
+        ]
+      },
+      "factor": 2.888888888888889
+    },
+    "Unread count": {
+      "without": {
+        "ms": 9.345,
+        "buffers": 2858,
+        "nodes": [
+          "Seq Scan notifications"
+        ]
+      },
+      "with": {
+        "ms": 0.111,
+        "buffers": 3,
+        "nodes": [
+          "Index Only Scan ix_notifications_unread"
+        ]
+      },
+      "factor": 84.1891891891892
+    },
+    "Followers of a user": {
+      "without": {
+        "ms": 9.614,
+        "buffers": 3049,
+        "nodes": [
+          "Seq Scan follows",
+          "Index Scan users_pkey"
+        ]
+      },
+      "with": {
+        "ms": 0.09,
+        "buffers": 80,
+        "nodes": [
+          "Index Scan ix_follows_followee",
+          "Index Scan users_pkey"
+        ]
+      },
+      "factor": 106.82222222222224
+    },
+    "Bookmarks of a user": {
+      "without": {
+        "ms": 0.087,
+        "buffers": 69,
+        "nodes": [
+          "Bitmap Heap Scan bookmarks",
+          "Bitmap Index Scan bookmarks_pkey"
+        ]
+      },
+      "with": {
+        "ms": 0.027,
+        "buffers": 3,
+        "nodes": [
+          "Index Only Scan ix_bookmarks_user"
+        ]
+      },
+      "factor": 3.222222222222222
+    }
+  },
+  "pagination": [
+    {
+      "depth": 0,
+      "offset": {
+        "ms": 0.024,
+        "buffers": 4,
+        "nodes": [
+          "Index Scan ix_posts_latest"
+        ]
+      },
+      "keyset": {
+        "ms": 0.021,
+        "buffers": 4,
+        "nodes": [
+          "Index Scan ix_posts_latest"
+        ]
+      }
+    },
+    {
+      "depth": 1000,
+      "offset": {
+        "ms": 0.153,
+        "buffers": 95,
+        "nodes": [
+          "Index Scan ix_posts_latest"
+        ]
+      },
+      "keyset": {
+        "ms": 0.02,
+        "buffers": 4,
+        "nodes": [
+          "Index Scan ix_posts_latest"
+        ]
+      }
+    },
+    {
+      "depth": 10000,
+      "offset": {
+        "ms": 1.661,
+        "buffers": 871,
+        "nodes": [
+          "Index Scan ix_posts_latest"
+        ]
+      },
+      "keyset": {
+        "ms": 0.024,
+        "buffers": 5,
+        "nodes": [
+          "Index Scan ix_posts_latest"
+        ]
+      }
+    },
+    {
+      "depth": 50000,
+      "offset": {
+        "ms": 11.84,
+        "buffers": 4249,
+        "nodes": [
+          "Index Scan ix_posts_latest"
+        ]
+      },
+      "keyset": {
+        "ms": 0.026,
+        "buffers": 4,
+        "nodes": [
+          "Index Scan ix_posts_latest"
+        ]
+      }
+    }
+  ],
+  "dataset": {
+    "users": 10000,
+    "posts": 100000,
+    "follows": 401097,
+    "notifications": 289193,
+    "interactions": 500000
+  },
+  "trending": {
+    "candidates": 28912,
+    "numeric": 168.364,
+    "doublePrecision": 15.748
+  }
+}

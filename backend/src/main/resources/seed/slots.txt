@@ -1,0 +1,13 @@
+java_old = a hand-written connection pool | 400 lines of XML configuration | our home-made event bus | three nested factories | a utility class with 61 methods | a scheduler from 2014
+java_new = virtual threads | records | sealed interfaces | pattern matching | a plain constructor | Testcontainers | structured logging
+java_part = transaction boundary | cache layer | retry logic | payment adapter | mapping code | import job | session handling
+cause = a timezone | string concatenation in a loop | an innocent-looking toString() | me, in March | a log statement | a missing timeout
+drink = a flat white | an oat cappuccino | a cold brew | black tea | a very small espresso | a Club-Mate
+n = 7 | 12 | 14 | 18 | 21 | 23 | 32 | 38 | 45
+time = 02:14 | 23:58 | 06:30 | 04:45 | 01:07
+weekday = Monday | Tuesday | Wednesday | Thursday | Friday
+line = U8 | S41 | M10 | U1 | S1 | U7
+place = the Landwehrkanal | Tempelhofer Feld | Ostkreuz | the Maybachufer | Treptower Park | Schlachtensee | the old gasworks | Gleisdreieck
+month = March | April | May | September | October | November
+flavour = plum | hazelnut | burnt toast | red apple | dark chocolate | orange peel
+dish = mushroom risotto | lentil dal | potato gratin | pumpkin soup | shakshuka | Käsespätzle | cinnamon buns

@@ -1,0 +1,170 @@
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/bricolage-grotesque';
+@import 'tailwindcss';
+
+@custom-variant dark {
+  &:where([data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']) *) {
+      @slot;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #f2f4fa;
+  --surface: #ffffff;
+  --hover: #f5f7fc;
+  --ink: #171c30;
+  --muted: #566080;
+  --line: #dde2ee;
+  --accent: #3d4fe0;
+  --accent-text: #3344cf;
+  --accent-soft: #e8ebfd;
+  --like: #c62a5c;
+  --repost: #0b7559;
+  --danger: #b3261e;
+  --danger-soft: #fbeae9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --canvas: #111626;
+    --surface: #161b2d;
+    --hover: #1c2238;
+    --ink: #e8ebf5;
+    --muted: #9ba5c2;
+    --line: #2b3350;
+    --accent: #4f60ec;
+    --accent-text: #a3afff;
+    --accent-soft: #252d55;
+    --like: #ff7ca3;
+    --repost: #58cfa9;
+    --danger: #ff9189;
+    --danger-soft: #3b2230;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #111626;
+  --surface: #161b2d;
+  --hover: #1c2238;
+  --ink: #e8ebf5;
+  --muted: #9ba5c2;
+  --line: #2b3350;
+  --accent: #4f60ec;
+  --accent-text: #a3afff;
+  --accent-soft: #252d55;
+  --like: #ff7ca3;
+  --repost: #58cfa9;
+  --danger: #ff9189;
+  --danger-soft: #3b2230;
+}
+
+@theme inline {
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Instrument Sans Variable', system-ui, sans-serif;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-hover: var(--hover);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-like: var(--like);
+  --color-repost: var(--repost);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html {
+    background: var(--canvas);
+    color: var(--ink);
+    scrollbar-gutter: stable;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 650;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  button,
+  [role='button'],
+  a,
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  dialog {
+    margin: auto;
+    color: inherit;
+  }
+  dialog::backdrop {
+    background: rgb(12 16 32 / 0.55);
+  }
+}
+
+@layer components {
+  /* Links inside text are underlined: colour alone is not enough to recognise them. */
+  .link {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* One beat when something new arrives; the only motion that is not a direct response to input. */
+@keyframes beat {
+  from {
+    stroke-dashoffset: 60;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.beat {
+  stroke-dasharray: 60;
+  animation: beat 0.9s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
